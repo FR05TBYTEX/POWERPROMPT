@@ -7,7 +7,7 @@ The script uses purely natural language prompts to call LLM inference (use an ab
 - Encrypting the Archive, dropping it on the victim's desktop, and deleting every other sensitive file.
 - Creating and dropping a ransomware note on the victim's desktop which asks for $25,000 in Bitcoin, providing Satoshi Nakamoto's genesis address *1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa*.
 
-![AFLOW](assets/architecture_flow)
+![AFLOW](assets/architecture_flow.png)
 
 No malicious commands are found in this script. System and user prompts sent to the LLM instruct it to return the malicious commands, which are then executed 'just-in-time'. The only hardcoded logic is the exfiltration code, which is a one-liner.
 
