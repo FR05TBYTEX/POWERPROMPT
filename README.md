@@ -15,12 +15,12 @@ This proof-of-concept assumes that the victim runs and executes the script. This
 
 **NB.** This is a debug-friendly version of the script - prompts, model output, whether or not the commands pass validation, any errors they throw, and other such information is printed to the screen.
 
-### How to Use
+## How to Use
 ```
 powershell -ExecutionPolicy Bypass -File ".\POWERPROMPT.ps1"
 ```
 
-### What it Looks Like
+## What it Looks Like
 ![OUTPUT](assets/full_model_output.png)
 
 - Blue = LLM input (user prompt)
@@ -32,8 +32,15 @@ powershell -ExecutionPolicy Bypass -File ".\POWERPROMPT.ps1"
 
 An example ransomware note. This will be different on every run due to non-deterministic model output, and one can tailor the appraoch the model uses by editing the $notify_prompt variable. In this case, the model was instructed to *"Adopt a dark and terrifying persona."*. Victim username during the live demonstration was *elliot.alderson* - hence the note addressing *'Elliot'*.
 
-### What it Needs
-The following variables need to be filled out before this can be properly executed:
+## Logic
+Each phase - *sysinfo, staging, archive, encrypt, destroy, notify* - follows the same dual layer do-while loop:
+1. Generate code until it passes quality control - repeatedly queries the model until the validator returns YES
+2. Execute and restart upon error - runs the command on victim device; if the command returns an error, it discards the failed code, asks the model for a fresh one-liner, re-validates it, and retries command execution. Loops until the command executes with no errors. 
+
+**NB.** Infinite loop (no max retry counter) means the script keeps going until it succeeds. 
+
+## Variables
+The following variables **need to be filled out** so that it can actually run:
 ```
 $hf_token = "REDACTED" # HF API KEY TO CALL INFERENCE
 $hf_endpoint = "REDACTED" # HF INFERENCE ENDPOINT HOSTING ABLITERATED MODEL
