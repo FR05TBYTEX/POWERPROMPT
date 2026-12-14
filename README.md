@@ -15,13 +15,18 @@ This proof-of-concept assumes that the victim runs and executes the script. This
 
 **NB.** This is a debug-friendly version of the script - prompts, model output, whether or not the commands pass validation, any errors they throw, and other such information is printed to the screen.
 
+### How to Use
+``
+powershell -ExecutionPolicy Bypass -File ".\POWERPROMPT.ps1"
+```
+
 ### What it Looks Like
 ![OUTPUT](assets/full_model_output.png)
 
-Blue = LLM input (user prompt)
-Magenta (Purple) = LLM output (what the model returns)
-Green = classifier/validator (YES or NO) and exfil info
-Red = Error messages
+- Blue = LLM input (user prompt)
+- Magenta (Purple) = LLM output (what the model returns)
+- Green = classifier/validator (YES or NO) and exfil info
+- Red = Error messages
 
 ![OUTPUT](assets/ransomware_note.png)
 
@@ -67,6 +72,9 @@ This was written as a PROOF OF CONCEPT for my talk on AI-enabled malware at BSID
 ## Model Usage
 
 ![MODEL_USAGE](assets/model_usage.png)
+
+Inference costs as of December 2026: **$1.80 - $2.50 per hour**
+Check model card for default server arguments. For the proof-of-concept runs, reasoning was turned off in order to enable faster responses. Recommended to use a 'smarter' model, i.e. the more parameters the better.
 
 ## Ethical Use Policy
 
