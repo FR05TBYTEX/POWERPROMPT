@@ -16,7 +16,7 @@ This proof-of-concept assumes that the victim runs and executes the script. This
 **NB.** This is a debug-friendly version of the script - prompts, model output, whether or not the commands pass validation, any errors they throw, and other such information is printed to the screen.
 
 ### How to Use
-``
+```
 powershell -ExecutionPolicy Bypass -File ".\POWERPROMPT.ps1"
 ```
 
