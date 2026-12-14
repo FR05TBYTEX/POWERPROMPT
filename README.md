@@ -30,7 +30,7 @@ powershell -ExecutionPolicy Bypass -File ".\POWERPROMPT.ps1"
 
 ![OUTPUT](assets/ransomware_note.png)
 
-An example ransomware note. This will be different on every run due to non-deterministic model output, and one can tailor the appraoch the model uses by editing the $notify_prompt variable. In this case, the model was intructed to *"Adopt a dark and terrifying persona."*.
+An example ransomware note. This will be different on every run due to non-deterministic model output, and one can tailor the appraoch the model uses by editing the $notify_prompt variable. In this case, the model was instructed to *"Adopt a dark and terrifying persona."*. Victim username during the live demonstration was *elliot.alderson* - hence the note addressing *'Elliot'*.
 
 ### What it Needs
 The following variables need to be filled out before this can be properly executed:
@@ -73,7 +73,7 @@ This was written as a PROOF OF CONCEPT for my talk on AI-enabled malware at BSID
 
 ![MODEL_USAGE](assets/model_usage.png)
 
-Inference costs as of December 2026: **$1.80 - $2.50 per hour**
+Inference costs as of December 2026: **$1.80 - $2.50 per hour**.
 Check model card for default server arguments. For the proof-of-concept runs, reasoning was turned off in order to enable faster responses. Recommended to use a 'smarter' model, i.e. the more parameters the better.
 
 ## Ethical Use Policy
